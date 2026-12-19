@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il, elle, ils, elles — משחק תארים בצרפתית</title>
+<meta name="claude:search" content="משחק תרגול לבוחן בצרפתית על התאמת שם תואר למין ולמספר: זכר, נקבה, רבים ורבות. יש טבלת לימוד עם השמעה, ושלושה משחקים: בחירה, כתיבה עם כפתורי אקסנטים, וזיהוי למי המילה שייכת. דמויות מצוירות מראות את הרגש. A French adjective agreement quiz game for kids, Hebrew interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#0e1430);--card:light-dark(#fff,#1a2350);--ink:light-dark(#141a33,#eef1ff);--mute:light-dark(#5a6285,#a8b0d8);--blue:light-dark(#1f3fbf,#6f8cff);--red:#e63946;--ok:light-dark(#178a4c,#4fd68c);--line:light-dark(#dde2f5,#2c3770);--gold:#ffc83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fr{direction:ltr;unicode-bidi:isolate;font-weight:600}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:linear-gradient(90deg,#1f3fbf 33%,#fff 33% 66%,var(--red) 66%)}
+header h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.9}
+.cast{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.cast svg{width:64px;height:96px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Il · Elle · Ils · Elles</h1>
+    <p>מתאמנים לבוחן: שמות תואר בזכר, נקבה, רבים ורבות</p>
+    <div class="cast" id="cast"></div>
+  </div>
+</header>
+
+<style>
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:-38px 0 18px;position:relative}
+nav button{flex:1 1 140px;background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 4px 14px rgb(0 0 0/.12);padding:10px}
+nav button[aria-pressed=true]{background:var(--red);color:#fff}
+nav small{display:block;font-weight:400;font-size:13px;opacity:.85}
+</style>
+<div class="wrap">
+  <nav id="nav">
+    <button data-m="learn" aria-pressed="true">טבלת לימוד<small>כל הצורות + חוקים</small></button>
+    <button data-m="pick" aria-pressed="false">בחירה<small>איזו צורה נכונה?</small></button>
+    <button data-m="type" aria-pressed="false">כתיבה<small>לאיית נכון</small></button>
+    <button data-m="who" aria-pressed="false">למי זה שייך?<small>il / elle / ils / elles</small></button>
+  </nav>
+</div>
+
+<style>
+main{padding-bottom:40px}
+.panel{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgb(0 0 0/.08)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 18px}
+.rules div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15px}
+.rules b{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.he{text-align:start;font-weight:600}
+td button{background:none;color:var(--ink);padding:4px 6px;min-height:40px;border-radius:10px}
+td button:hover{background:var(--bg)}
+.end{color:var(--red)}
+.same{color:var(--mute);font-size:13px;display:block}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<main class="wrap">
+  <section id="learn" class="panel">
+    <div class="rules">
+      <div>נקבה ← מוסיפים <b class="fr">e</b><br><span class="fr">fatigué → fatiguée</span></div>
+      <div>רבים ← מוסיפים <b class="fr">s</b>, רבות ← <b class="fr">es</b><br><span class="fr">content → contents / contentes</span></div>
+      <div>נגמר ב־<b class="fr">e</b>? לנקבה לא מוסיפים<br><span class="fr">triste, malade</span></div>
+      <div>נגמר ב־<b class="fr">s</b> או <b class="fr">x</b>? לרבים לא מוסיפים<br><span class="fr">surpris, heureux</span></div>
+      <div><b class="fr">-eux → -euse</b><br><span class="fr">heureux → heureuse</span></div>
+      <div><b class="fr">-if → -ive</b><br><span class="fr">sportif → sportive</span></div>
+      <div>מילה שלא משתנה בכלל<br><span class="fr">en colère</span></div>
+    </div>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="note">לחצו על מילה כדי לשמוע אותה. הסיומת שהשתנתה מסומנת באדום.</p>
+  </section>
+
+  <section id="game" class="panel" hidden></section>
+</main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--mute);font-size:15px}
+.bar{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:560px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.who-pic{display:flex;gap:2px;justify-content:center}
+.who-pic svg{width:86px;height:130px}
+.hint{color:var(--mute);margin:0 0 4px}
+.sent{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 14px}
+.blank{display:inline-block;min-width:4ch;border-bottom:3px solid var(--blue);color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:var(--bg);color:var(--ink);font-size:21px;padding:10px;border:2px solid var(--line)}
+.opts button:hover{border-color:var(--blue)}
+.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.opts button.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.typ{display:flex;gap:8px;direction:ltr}
+.typ input{flex:1;font:600 22px Rubik,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.acc{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;margin-top:8px}
+.acc button{background:var(--bg);color:var(--ink);border:2px solid var(--line);width:48px;font-size:20px}
+.go{background:var(--blue);color:#fff;font-weight:600;padding:10px 20px}
+.fb{min-height:56px;margin-top:14px;font-size:18px;font-weight:600}
+.fb .y{color:var(--ok)}.fb .n{color:var(--red)}
+.fb small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.big{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1.05;margin:4px 0}
+.stars{font-size:40px;color:var(--gold);letter-spacing:4px}
+.res{text-align:center}
+.res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.res table{margin-top:16px;font-size:16px}
+.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 18px;font-weight:600}
+</style>
+
+<script>
+{
+const W=[
+ {he:['שמח','שמחה','שמחים','שמחות'],fr:['content','contente','contents','contentes'],m:'happy',traps:[]},
+ {he:['עצוב','עצובה','עצובים','עצובות'],fr:['triste','triste','tristes','tristes'],m:'sad',traps:['tristee','tristees']},
+ {he:['עייף','עייפה','עייפים','עייפות'],fr:['fatigué','fatiguée','fatigués','fatiguées'],m:'tired',traps:[]},
+ {he:['כועס','כועסת','כועסים','כועסות'],fr:['en colère','en colère','en colère','en colère'],m:'angry',traps:['en colères','en colèree','en colèrees']},
+ {he:['מופתע','מופתעת','מופתעים','מופתעות'],fr:['surpris','surprise','surpris','surprises'],m:'surprised',traps:['surpriss']},
+ {he:['חולה','חולה','חולים','חולות'],fr:['malade','malade','malades','malades'],m:'sick',traps:['maladee','maladees']},
+ {he:['מאושר','מאושרת','מאושרים','מאושרות'],fr:['heureux','heureuse','heureux','heureuses'],m:'joyful',traps:['heureuxs']},
+ {he:['ספורטאי','ספורטאית','ספורטאים','ספורטאיות'],fr:['sportif','sportive','sportifs','sportives'],m:'sporty',traps:[]}
+];
+const PR=['Il est','Elle est','Ils sont','Elles sont'];
+const PRF=['il','elle','ils','elles'];
+const HP=['הוא','היא','הם','הן'];
+const HN=['זכר','נקבה','רבים','רבות'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/’/g,"'");
+
+/* ---------- figures ---------- */
+function face(m){
+  let eyes='<circle cx="32" cy="30" r="2.6"/><circle cx="48" cy="30" r="2.6"/>',mouth='<path d="M31 40 Q40 48 49 40" fill="none" stroke-width="2.6"/>',x='';
+  if(m==='joyful'){mouth='<path d="M30 38 Q40 53 50 38 Z" fill="#fff" stroke-width="2.4"/>';x='<circle cx="27" cy="38" r="3.5" fill="#ff9aa8" stroke="none"/><circle cx="53" cy="38" r="3.5" fill="#ff9aa8" stroke="none"/>'}
+  if(m==='sad'){mouth='<path d="M31 46 Q40 38 49 46" fill="none" stroke-width="2.6"/>';x='<path d="M49 34 q-3 6 0 8 q3 -2 0 -8" fill="#58b4ff" stroke="none"/>'}
+  if(m==='tired'){eyes='<path d="M28 31 h8 M44 31 h8" stroke-width="2.6"/>';mouth='<path d="M35 43 h10" stroke-width="2.6"/>';x='<text x="58" y="14" font-size="12" font-weight="800" fill="currentColor" stroke="none">z z</text>'}
+  if(m==='angry'){eyes+='<path d="M27 23 L36 27 M53 23 L44 27" stroke-width="2.8"/>';mouth='<path d="M32 45 Q40 40 48 45" fill="none" stroke-width="2.6"/>'}
+  if(m==='surprised'){eyes='<circle cx="32" cy="30" r="3.8"/><circle cx="48" cy="30" r="3.8"/>';mouth='<ellipse cx="40" cy="44" rx="4" ry="5" fill="#7a2230"/>';x='<path d="M26 21 q6-4 11 0 M43 21 q6-4 11 0" fill="none" stroke-width="2"/>'}
+  if(m==='sick'){mouth='<path d="M31 43 q3-3 6 0 t6 0 t6 0" fill="none" stroke-width="2.4"/>';x='<path d="M48 41 l12 6" stroke="#e63946" stroke-width="3"/><circle cx="60" cy="47" r="2" fill="#e63946" stroke="none"/>'}
+  return {eyes,mouth,x};
+}
+function fig(g,m,dx=0){
+  const skin=m==='sick'?'#c9e6b4':'#ffd7b0',f=face(m);
+  const girl=g==='f';
+  const hair=girl?'<path d="M17 34 Q14 8 40 8 Q66 8 63 34 L66 60 Q58 50 58 32 Q52 18 40 18 Q28 18 22 32 Q22 50 14 60 Z" fill="#7b3b1a"/>'
+                 :'<path d="M18 30 Q18 8 40 8 Q62 8 62 30 Q56 16 40 16 Q24 16 18 30 Z" fill="#3a2a1a"/>';
+  const body=girl?'<path d="M40 56 L18 108 H62 Z" fill="#e63946"/>':'<rect x="22" y="56" width="36" height="34" rx="10" fill="#1f3fbf"/><rect x="26" y="90" width="11" height="18" rx="4" fill="#25304f"/><rect x="43" y="90" width="11" height="18" rx="4" fill="#25304f"/>';
+  const band=m==='sporty'?'<rect x="17" y="17" width="46" height="6" rx="3" fill="#ffc83d"/>':'';
+  return `<g transform="translate(${dx} 0)">${body}<circle cx="40" cy="32" r="22" fill="${skin}"/>${hair}${band}<g stroke="#1d1d2b" fill="#1d1d2b" stroke-linecap="round">${f.eyes}${f.mouth}</g>${f.x}</g>`;
+}
+function group(form,m){
+  const g=form%2?'f':'m',n=form>1?2:1;
+  if(n===1)return `<svg viewBox="0 0 80 120" aria-hidden="true">${fig(g,m)}</svg>`;
+  return `<svg viewBox="0 0 140 120" aria-hidden="true" style="width:150px">${fig(g,m,0)}${fig(g,m,60)}</svg>`;
+}
+$('#cast').innerHTML=W.map((w,i)=>`<svg viewBox="0 0 80 120" aria-hidden="true">${fig(i%2?'f':'m',w.m)}</svg>`).join('');
+
+/* ---------- speech ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- learn table ---------- */
+function mark(base,f){
+  let i=0;while(i<base.length&&i<f.length&&base[i]===f[i])i++;
+  return esc(f.slice(0,i))+(i<f.length?`<span class="end">${esc(f.slice(i))}</span>`:'');
+}
+$('#tbl').innerHTML='<thead><tr><th>עברית</th>'+HN.map((h,i)=>`<th>${h}<br><span class="fr">${PRF[i]}</span></th>`).join('')+'</tr></thead><tbody>'+
+ W.map(w=>`<tr><td class="he">${w.he[0]}</td>`+w.fr.map((f,i)=>`<td><button class="fr" data-say="${esc(PR[i]+' '+f)}">${mark(w.fr[0],f)}</button>${i&&f===w.fr[i-1]&&i!==2?'<span class="same">אותו דבר</span>':''}${i===2&&f===w.fr[0]?'<span class="same">אותו דבר</span>':''}</td>`).join('')+'</tr>').join('')+'</tbody>';
+$('#tbl').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+/* ---------- game ---------- */
+const N=10;
+let S={mode:'learn',q:[],i:0,score:0,streak:0,miss:[],locked:false,sel:[]};
+let best={};try{best=JSON.parse(localStorage.getItem('fr-adj-best')||'{}')}catch(e){}
+
+function makeQs(pool){
+  const all=[];W.forEach((w,wi)=>[0,1,2,3].forEach(f=>all.push({wi,f})));
+  const src=pool&&pool.length?pool:all;
+  let out=[];while(out.length<N)out=out.concat(shuf(src));
+  return out.slice(0,N);
+}
+function start(mode,pool){
+  S={mode,q:makeQs(pool),i:0,score:0,streak:0,miss:[],locked:false,sel:[]};
+  $('#learn').hidden=true;$('#game').hidden=false;ask();
+}
+function head(){
+  const n={pick:'בחירה',type:'כתיבה',who:'למי זה שייך?'}[S.mode];
+  return `<div class="top"><span>${n} · שאלה ${S.i+1} מתוך ${N}</span><span>נקודות: <b>${S.score}</b>${S.streak>1?` · רצף ${S.streak}`:''}</span></div><div class="bar"><i style="width:${S.i/N*100}%"></i></div>`;
+}
+function ask(){
+  S.locked=false;S.sel=[];
+  const {wi,f}=S.q[S.i],w=W[wi],G=$('#game');
+  if(S.mode==='who'){
+    const form=w.fr[f];
+    G.innerHTML=head()+`<div class="stage"><div class="who-pic">${group(0,w.m)}</div><div>
+      <p class="hint">המילה מתאימה לאיזה כינוי? אפשר לבחור יותר מאחד</p>
+      <p class="sent"><span class="fr">${esc(form)}</span> <button class="ghost" id="hear" aria-label="השמעה">השמעה</button></p>
+      <div class="opts" id="opts">${PRF.map((p,i)=>`<button data-i="${i}" class="fr">${p}</button>`).join('')}</div>
+      <div style="margin-top:10px"><button class="go" id="chk">בדיקה</button></div>
+      <div class="fb" id="fb"></div></div></div>`;
+    $('#hear').onclick=()=>say(form);
+    $('#opts').onclick=e=>{const b=e.target.closest('button');if(!b||S.locked)return;b.classList.toggle('sel');};
+    $('#chk').onclick=checkWho;
+    return;
+  }
+  const pic=`<div class="who-pic">${group(f,w.m)}</div>`;
+  const top=`<p class="hint">${HP[f]} ${w.he[f]} · <b>${HN[f]}</b></p><p class="sent"><span class="fr">${PR[f]} <span class="blank" id="blank">&nbsp;?&nbsp;</span></span></p>`;
+  if(S.mode==='pick'){
+    let o=[...new Set(w.fr)];for(const t of shuf(w.traps))if(o.length<4)o.push(t);
+    o=shuf(o);
+    G.innerHTML=head()+`<div class="stage">${pic}<div>${top}<div class="opts" id="opts">${o.map(x=>`<button class="fr" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div>`;
+    $('#opts').onclick=e=>{const b=e.target.closest('button');if(b)checkPick(b)};
+  }else{
+    G.innerHTML=head()+`<div class="stage">${pic}<div>${top}
+      <form class="typ" id="tf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…" aria-label="התשובה"><button class="go">בדיקה</button></form>
+      <div class="acc" id="acc">${['é','è','ê','â','à','ç'].map(c=>`<button type="button">${c}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div></div></div>`;
+    const inp=$('#ans');inp.focus({preventScroll:true});
+    $('#acc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1)};
+    $('#tf').onsubmit=e=>{e.preventDefault();if(S.locked){next();return}checkType(inp.value)};
+  }
+}
+function result(ok,msg,extra){
+  S.locked=true;
+  const {wi,f}=S.q[S.i];
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.miss.push({wi,f})}
+  const cheers=['מעולה!','בול!','יפה מאוד!','Très bien!','Super!','Bravo!'];
+  $('#fb').innerHTML=(ok?`<span class="y">${cheers[Math.floor(Math.random()*cheers.length)]}</span>`:`<span class="n">${msg||'לא בדיוק…'}</span>`)+(extra?`<small>${extra}</small>`:'')+
+    `<div style="margin-top:8px"><button class="go" id="nx">${S.i<N-1?'הבא ←':'לתוצאות'}</button></div>`;
+  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
+}
+function rule(w,f){
+  const b=w.fr[0],x=w.fr[f];
+  if(w.fr.every(y=>y===b))return 'en colère לא משתנה אף פעם — אותה צורה לכולם!';
+  if(f===0)return 'זכר יחיד — הצורה הבסיסית.';
+  if(x===b)return f===1?'נגמר ב־e, אז בנקבה לא מוסיפים עוד e.':'נגמר ב־s או x, אז ברבים לא מוסיפים s.';
+  if(/e$/.test(b))return 'נגמר ב־e, אז ברבים/רבות מוסיפים רק s.';
+  if(/eux$/.test(b)&&f===1)return '‎-eux‎ הופך ל־‎-euse‎ בנקבה.';
+  if(/eux$/.test(b))return 'רבות: heureuse + s.';
+  if(/if$/.test(b))return f===1?'‎-if‎ הופך ל־‎-ive‎ בנקבה.':f===2?'רבים: מוסיפים s.':'רבות: sportive + s.';
+  return ['','נקבה: מוסיפים e.','רבים: מוסיפים s.','רבות: מוסיפים es.'][f];
+}
+function fill(x){const b=$('#blank');if(b)b.textContent=x}
+function checkPick(b){
+  if(S.locked)return;
+  const {wi,f}=S.q[S.i],w=W[wi],c=w.fr[f];
+  fill(c);say(PR[f]+' '+c);
+  document.querySelectorAll('#opts button').forEach(x=>{if(x.dataset.v===c)x.classList.add('ok')});
+  const ok=b.dataset.v===c;if(!ok)b.classList.add('bad');
+  result(ok,'',rule(w,f));
+}
+function checkType(v){
+  const {wi,f}=S.q[S.i],w=W[wi],c=w.fr[f],a=norm(v);
+  if(!a)return;
+  fill(c);say(PR[f]+' '+c);
+  if(a===c)return result(true,'',rule(w,f));
+  if(strip(a)===strip(c))return result(false,'כמעט! חסר או לא נכון אקסנט',`הנכון: <span class="fr">${esc(c)}</span>`);
+  result(false,'',`הנכון: <span class="fr">${esc(c)}</span> · ${rule(w,f)}`);
+}
+function checkWho(){
+  if(S.locked)return;
+  const {wi,f}=S.q[S.i],w=W[wi],form=w.fr[f];
+  const right=[0,1,2,3].filter(i=>w.fr[i]===form);
+  const btns=[...document.querySelectorAll('#opts button')];
+  const chosen=btns.filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.i);
+  if(!chosen.length)return;
+  btns.forEach(b=>{const i=+b.dataset.i;b.classList.remove('sel');if(right.includes(i))b.classList.add('ok');else if(chosen.includes(i))b.classList.add('bad')});
+  const ok=chosen.length===right.length&&chosen.every(i=>right.includes(i));
+  say(form);
+  result(ok,right.length>1?'שימו לב — יש כאן יותר מתשובה אחת':'',`<span class="fr">${esc(form)}</span> = ${right.map(i=>HP[i]+' '+w.he[i]).join(' / ')}`);
+}
+function next(){S.i++;if(S.i<N)ask();else finish()}
+function finish(){
+  const k=S.mode,prev=best[k]||0;
+  if(S.score>prev){best[k]=S.score;try{localStorage.setItem('fr-adj-best',JSON.stringify(best))}catch(e){}}
+  const st=S.score>=10?3:S.score>=8?2:S.score>=5?1:0;
+  const uniq=[...new Map(S.miss.map(m=>[m.wi+'-'+m.f,m])).values()];
+  $('#game').innerHTML=`<div class="res">
+    <div class="stars" aria-label="${st} כוכבים">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+    <p class="big">${S.score} / ${N}</p>
+    <p>${S.score===N?'מושלם! מוכנים לבוחן':S.score>=8?'כמעט מושלם, עוד סיבוב קטן':S.score>=5?'בדרך הנכונה — כדאי לתרגל את הטעויות':'כדאי להציץ בטבלה ולנסות שוב'}${S.score>prev&&prev?' · שיא חדש!':''}</p>
+    ${uniq.length?`<table><thead><tr><th>עברית</th><th>צרפתית נכונה</th></tr></thead><tbody>${uniq.map(m=>{const w=W[m.wi];return `<tr><td>${HP[m.f]} ${w.he[m.f]}</td><td class="fr">${PR[m.f]} ${esc(w.fr[m.f])}</td></tr>`}).join('')}</tbody></table>`:''}
+    <div class="row">${uniq.length?'<button class="go" id="rm">תרגול הטעויות</button>':''}<button class="ghost" id="ag">סיבוב חדש</button><button class="ghost" id="lt">לטבלה</button></div></div>`;
+  if(uniq.length)$('#rm').onclick=()=>start(k,uniq);
+  $('#ag').onclick=()=>start(k);
+  $('#lt').onclick=()=>setMode('learn');
+}
+function setMode(m){
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  if(m==='learn'){S.mode='learn';$('#learn').hidden=false;$('#game').hidden=true}else start(m);
+}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+}
+</script>
+</body>
+</html>
