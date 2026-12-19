@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il, elle, ils, elles — משחק תארים בצרפתית</title>
-<meta name="claude:search" content="משחק תרגול לבוחן בצרפתית על התאמת שם תואר למין ולמספר: זכר, נקבה, רבים ורבות. יש טבלת לימוד עם השמעה, ושלושה משחקים: בחירה, כתיבה עם כפתורי אקסנטים, וזיהוי למי המילה שייכת. דמויות מצוירות מראות את הרגש. A French adjective agreement quiz game for kids, Hebrew interface.">
+<meta name="claude:search" content="משחק תרגול לבוחן בצרפתית על התאמת שם תואר למין ולמספר: זכר, נקבה, רבים ורבות. יש טבלת לימוד עם השמעה, ושלושה משחקים: בחירה, כתיבה עם כפתורי אקסנטים, וזיהוי למי המילה שייכת. יש גם טבלה ותרגול של הטיית הפועל être בכל הגופים. דמויות מצוירות מראות את הרגש. A French adjective agreement quiz game for kids, Hebrew interface.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ header p{margin:0;opacity:.9}
 <header>
   <div class="wrap">
     <h1>Il · Elle · Ils · Elles</h1>
-    <p>מתאמנים לבוחן: שמות תואר בזכר, נקבה, רבים ורבות</p>
+    <p>מתאמנים לבוחן: שמות תואר בזכר, נקבה, רבים ורבות, והפועל être</p>
     <div class="cast" id="cast"></div>
   </div>
 </header>
@@ -49,6 +49,7 @@ nav small{display:block;font-weight:400;font-size:13px;opacity:.85}
     <button data-m="pick" aria-pressed="false">בחירה<small>איזו צורה נכונה?</small></button>
     <button data-m="type" aria-pressed="false">כתיבה<small>לאיית נכון</small></button>
     <button data-m="who" aria-pressed="false">למי זה שייך?<small>il / elle / ils / elles</small></button>
+    <button data-m="etre" aria-pressed="false">הפועל être<small>je suis, tu es…</small></button>
   </nav>
 </div>
 
@@ -68,6 +69,9 @@ td button:hover{background:var(--bg)}
 .same{color:var(--mute);font-size:13px;display:block}
 .scroll{overflow-x:auto}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.h2{font-size:24px;margin:28px 0 8px;padding-top:20px;border-top:2px dashed var(--line)}
+#etbl td{font-size:19px}
+.badge{width:130px;height:130px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;text-align:center;line-height:1.1;padding:10px}
 </style>
 <main class="wrap">
   <section id="learn" class="panel">
@@ -82,6 +86,9 @@ td button:hover{background:var(--bg)}
     </div>
     <div class="scroll"><table id="tbl"></table></div>
     <p class="note">לחצו על מילה כדי לשמוע אותה. הסיומת שהשתנתה מסומנת באדום.</p>
+    <h2 class="h2">הפועל <span class="fr">être</span> (להיות) בכל הגופים</h2>
+    <div class="scroll"><table id="etbl"></table></div>
+    <p class="note">שימו לב: <span class="fr">tu es</span> בלי t בסוף, ו־<span class="fr">vous êtes</span> עם כובע על ה־ê.</p>
   </section>
 
   <section id="game" class="panel" hidden></section>
@@ -133,6 +140,12 @@ const W=[
  {he:['ספורטאי','ספורטאית','ספורטאים','ספורטאיות'],fr:['sportif','sportive','sportifs','sportives'],m:'sporty',traps:[]}
 ];
 const PR=['Il est','Elle est','Ils sont','Elles sont'];
+const E=[
+ {p:'je',v:'suis',he:'אני'},{p:'tu',v:'es',he:'אתה / את'},{p:'il',v:'est',he:'הוא'},{p:'elle',v:'est',he:'היא'},
+ {p:'nous',v:'sommes',he:'אנחנו'},{p:'vous',v:'êtes',he:'אתם / אתן'},{p:'ils',v:'sont',he:'הם'},{p:'elles',v:'sont',he:'הן'}
+];
+const EV=['suis','es','est','sommes','êtes','sont'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const PRF=['il','elle','ils','elles'];
 const HP=['הוא','היא','הם','הן'];
 const HN=['זכר','נקבה','רבים','רבות'];
@@ -179,30 +192,36 @@ function mark(base,f){
 }
 $('#tbl').innerHTML='<thead><tr><th>עברית</th>'+HN.map((h,i)=>`<th>${h}<br><span class="fr">${PRF[i]}</span></th>`).join('')+'</tr></thead><tbody>'+
  W.map(w=>`<tr><td class="he">${w.he[0]}</td>`+w.fr.map((f,i)=>`<td><button class="fr" data-say="${esc(PR[i]+' '+f)}">${mark(w.fr[0],f)}</button>${i&&f===w.fr[i-1]&&i!==2?'<span class="same">אותו דבר</span>':''}${i===2&&f===w.fr[0]?'<span class="same">אותו דבר</span>':''}</td>`).join('')+'</tr>').join('')+'</tbody>';
-$('#tbl').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+$('#etbl').innerHTML='<thead><tr><th>עברית</th><th>צרפתית</th></tr></thead><tbody>'+
+ E.map(e=>`<tr><td class="he">${e.he}</td><td><button class="fr" data-say="${esc(e.p+' '+e.v)}">${e.p} <span class="end">${e.v}</span></button></td></tr>`).join('')+'</tbody>';
+$('#learn').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 
 /* ---------- game ---------- */
 const N=10;
 let S={mode:'learn',q:[],i:0,score:0,streak:0,miss:[],locked:false,sel:[]};
 let best={};try{best=JSON.parse(localStorage.getItem('fr-adj-best')||'{}')}catch(e){}
 
-function makeQs(pool){
-  const all=[];W.forEach((w,wi)=>[0,1,2,3].forEach(f=>all.push({wi,f})));
+function makeQs(mode,pool){
+  const all=[];
+  if(mode==='etre')E.forEach((e,ei)=>['pick','type'].forEach(k=>all.push({ei,k})));
+  else W.forEach((w,wi)=>[0,1,2,3].forEach(f=>all.push({wi,f})));
   const src=pool&&pool.length?pool:all;
   let out=[];while(out.length<N)out=out.concat(shuf(src));
   return out.slice(0,N);
 }
 function start(mode,pool){
-  S={mode,q:makeQs(pool),i:0,score:0,streak:0,miss:[],locked:false,sel:[]};
+  S={mode,q:makeQs(mode,pool),i:0,score:0,streak:0,miss:[],locked:false,sel:[]};
   $('#learn').hidden=true;$('#game').hidden=false;ask();
 }
 function head(){
-  const n={pick:'בחירה',type:'כתיבה',who:'למי זה שייך?'}[S.mode];
+  const n={pick:'בחירה',type:'כתיבה',who:'למי זה שייך?',etre:'הפועל être'}[S.mode];
   return `<div class="top"><span>${n} · שאלה ${S.i+1} מתוך ${N}</span><span>נקודות: <b>${S.score}</b>${S.streak>1?` · רצף ${S.streak}`:''}</span></div><div class="bar"><i style="width:${S.i/N*100}%"></i></div>`;
 }
 function ask(){
   S.locked=false;S.sel=[];
-  const {wi,f}=S.q[S.i],w=W[wi],G=$('#game');
+  const G=$('#game');
+  if(S.mode==='etre')return askEtre(G);
+  const {wi,f}=S.q[S.i],w=W[wi];
   if(S.mode==='who'){
     const form=w.fr[f];
     G.innerHTML=head()+`<div class="stage"><div class="who-pic">${group(0,w.m)}</div><div>
@@ -233,10 +252,36 @@ function ask(){
     $('#tf').onsubmit=e=>{e.preventDefault();if(S.locked){next();return}checkType(inp.value)};
   }
 }
+function accBox(inp){
+  const a=$('#acc');if(!a)return;
+  a.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1)};
+}
+function askEtre(G){
+  const {ei,k}=S.q[S.i],e=E[ei];
+  const top=`<div class="stage"><div class="badge">${e.he}</div><div><p class="hint">${e.he} — להיות · ${k==='pick'?'בחרו':'כתבו'} את הצורה של <span class="fr">être</span></p><p class="sent"><span class="fr">${cap(e.p)} <span class="blank" id="blank">&nbsp;?&nbsp;</span></span></p>`;
+  if(k==='pick'){
+    G.innerHTML=head()+top+`<div class="opts" id="opts">${shuf(EV).map(x=>`<button class="fr" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div>`;
+    $('#opts').onclick=ev=>{const b=ev.target.closest('button');if(!b||S.locked)return;
+      fill(e.v);say(e.p+' '+e.v);
+      document.querySelectorAll('#opts button').forEach(x=>{if(x.dataset.v===e.v)x.classList.add('ok')});
+      const ok=b.dataset.v===e.v;if(!ok)b.classList.add('bad');
+      result(ok,'',`<span class="fr">${e.p} ${e.v}</span> = ${e.he} (להיות)`)};
+  }else{
+    G.innerHTML=head()+top+`<form class="typ" id="tf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…" aria-label="התשובה"><button class="go">בדיקה</button></form>
+      <div class="acc" id="acc">${['ê','é','è'].map(c=>`<button type="button">${c}</button>`).join('')}</div><div class="fb" id="fb"></div></div></div>`;
+    const inp=$('#ans');inp.focus({preventScroll:true});accBox(inp);
+    $('#tf').onsubmit=ev=>{ev.preventDefault();if(S.locked){next();return}
+      let a=norm(inp.value);if(!a)return;
+      if(a.startsWith(e.p+' '))a=a.slice(e.p.length+1);
+      fill(e.v);say(e.p+' '+e.v);
+      if(a===e.v)return result(true,'',`<span class="fr">${e.p} ${e.v}</span>`);
+      if(strip(a)===strip(e.v))return result(false,'כמעט! שימו לב לכובע על ה־ê',`הנכון: <span class="fr">${e.p} ${e.v}</span>`);
+      result(false,'',`הנכון: <span class="fr">${e.p} ${e.v}</span>${e.p==='tu'?' · בלי t בסוף!':''}`)};
+  }
+}
 function result(ok,msg,extra){
   S.locked=true;
-  const {wi,f}=S.q[S.i];
-  if(ok){S.score++;S.streak++}else{S.streak=0;S.miss.push({wi,f})}
+  if(ok){S.score++;S.streak++}else{S.streak=0;S.miss.push(S.q[S.i])}
   const cheers=['מעולה!','בול!','יפה מאוד!','Très bien!','Super!','Bravo!'];
   $('#fb').innerHTML=(ok?`<span class="y">${cheers[Math.floor(Math.random()*cheers.length)]}</span>`:`<span class="n">${msg||'לא בדיוק…'}</span>`)+(extra?`<small>${extra}</small>`:'')+
     `<div style="margin-top:8px"><button class="go" id="nx">${S.i<N-1?'הבא ←':'לתוצאות'}</button></div>`;
@@ -287,12 +332,14 @@ function finish(){
   const k=S.mode,prev=best[k]||0;
   if(S.score>prev){best[k]=S.score;try{localStorage.setItem('fr-adj-best',JSON.stringify(best))}catch(e){}}
   const st=S.score>=10?3:S.score>=8?2:S.score>=5?1:0;
-  const uniq=[...new Map(S.miss.map(m=>[m.wi+'-'+m.f,m])).values()];
+  const uniq=[...new Map(S.miss.map(m=>[JSON.stringify(m),m])).values()];
+  const ets=k==='etre'?[...new Map(uniq.map(m=>[m.ei,m])).values()]:[];
   $('#game').innerHTML=`<div class="res">
     <div class="stars" aria-label="${st} כוכבים">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
     <p class="big">${S.score} / ${N}</p>
     <p>${S.score===N?'מושלם! מוכנים לבוחן':S.score>=8?'כמעט מושלם, עוד סיבוב קטן':S.score>=5?'בדרך הנכונה — כדאי לתרגל את הטעויות':'כדאי להציץ בטבלה ולנסות שוב'}${S.score>prev&&prev?' · שיא חדש!':''}</p>
-    ${uniq.length?`<table><thead><tr><th>עברית</th><th>צרפתית נכונה</th></tr></thead><tbody>${uniq.map(m=>{const w=W[m.wi];return `<tr><td>${HP[m.f]} ${w.he[m.f]}</td><td class="fr">${PR[m.f]} ${esc(w.fr[m.f])}</td></tr>`}).join('')}</tbody></table>`:''}
+    ${ets.length?`<table><thead><tr><th>עברית</th><th>צרפתית נכונה</th></tr></thead><tbody>${ets.map(m=>{const e=E[m.ei];return `<tr><td>${e.he}</td><td class="fr">${e.p} ${e.v}</td></tr>`}).join('')}</tbody></table>`:''}
+    ${uniq.length&&k!=='etre'?`<table><thead><tr><th>עברית</th><th>צרפתית נכונה</th></tr></thead><tbody>${uniq.map(m=>{const w=W[m.wi];return `<tr><td>${HP[m.f]} ${w.he[m.f]}</td><td class="fr">${PR[m.f]} ${esc(w.fr[m.f])}</td></tr>`}).join('')}</tbody></table>`:''}
     <div class="row">${uniq.length?'<button class="go" id="rm">תרגול הטעויות</button>':''}<button class="ghost" id="ag">סיבוב חדש</button><button class="ghost" id="lt">לטבלה</button></div></div>`;
   if(uniq.length)$('#rm').onclick=()=>start(k,uniq);
   $('#ag').onclick=()=>start(k);
